@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fusionfallreborn.github.io/sitemap.xml

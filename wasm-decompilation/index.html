@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>December WebAssembly Client Decompilation (14,567 Functions) — FusionFall Reborn Docs</title>
+<meta name="description" content="Technical breakdown of the 99.62% Ghidra 12 December WebAssembly client decompilation (14,567 of 14,623 functions) and 15-unit C++20 SIMD128 runtime in FusionFall Reborn."/>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
+<link rel="canonical" href="https://fusionfallreborn.github.io/wasm-decompilation/"/>
+<meta property="og:site_name" content="FusionFall Reborn Engineering Docs"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="December WebAssembly Client Decompilation (14,567 Functions) — FusionFall Reborn Docs"/>
+<meta property="og:description" content="Technical breakdown of the 99.62% Ghidra 12 December WebAssembly client decompilation (14,567 of 14,623 functions) and 15-unit C++20 SIMD128 runtime in FusionFall Reborn."/>
+<meta property="og:url" content="https://fusionfallreborn.github.io/wasm-decompilation/"/>
+<meta name="theme-color" content="#03111a"/>
+<link rel="stylesheet" href="/assets/docs.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "December WebAssembly Client Decompilation (14,567 Functions) — Architecture & Ghidra Pipeline", "url": "https://fusionfallreborn.github.io/wasm-decompilation/", "datePublished": "2026-12-18", "author": {"@type": "Organization", "name": "FusionFall Reborn Project", "url": "https://fusionfallreborn.com/"}}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="/">FusionFall <span>Reborn</span> · GitHub Docs</a>
+    <nav class="navlinks" aria-label="Technical documentation">
+      <a href="/">Overview</a>
+      <a href="/wasm-decompilation/">WASM Decomp</a>
+      <a href="/modding-sdk/">5 Editors &amp; SDK</a>
+      <a href="/release-verification/">SHA-256 &amp; Security</a>
+      <a href="https://github.com/fusionfallreborn/fusionfall-reborn/wiki">GitHub Wiki</a>
+      <a class="btn btn--green" href="https://fusionfallreborn.com/download/">Official Site &amp; v1.7.1 Download ›</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">Reverse Engineering & Clean-Room Runtime</span>
+    <h1>December WASM Client Decompilation (99.62%) & C++20 SIMD128 Runtime</h1>
+    <p>The <code>decomp/december/</code> directory in <a href="https://github.com/fusionfallreborn/fusionfall-reborn">fusionfallreborn/fusionfall-reborn</a> documents our static recovery and clean-room C++20 acceleration pipeline for the December WebAssembly client. For the full architecture overview and downloadable archives, see <a href="https://fusionfallreborn.com/open-source-decomp-and-modding/"><strong>Open-Source Decompilation &amp; Modding on FusionFallReborn.com</strong></a>.</p>
+
+<h2>Pipeline Metrics &amp; Reassembly Targets</h2>
+<table>
+  <thead><tr><th>Metric</th><th>Verified Value</th><th>Repository Location</th></tr></thead>
+  <tbody>
+    <tr><td>Recovered Client Functions</td><td><strong>14,567 / 14,623 (99.62%)</strong></td><td><code>decomp/december/</code> &amp; <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/decomp-december-v2"><code>decomp-december-v2</code></a></td></tr>
+    <tr><td>Logical Subsystem Partitions</td><td><strong>1,088 modules</strong></td><td>Indexed in <a href="https://fusionfallreborn.com/docs/source-map/">Tagged Source Map</a></td></tr>
+    <tr><td>Ghidra Automation Suite</td><td><strong>10 Java analysis scripts</strong></td><td>Type propagation, call-graph recovery &amp; vtable labeling</td></tr>
+    <tr><td>Clean-Room Native/WASM Runtime</td><td><strong>15 C++20 SIMD128 compilation units</strong></td><td><code>ffr-core.wasm</code> (<a href="https://fusionfallreborn.com/docs/development/wasm-hybrid-engine/">WASM Hybrid Engine</a>)</td></tr>
+    <tr><td>Restored GPU Shader Programs</td><td><strong>207 WebGL2 / OpenGL 3.3 Core shaders</strong></td><td>Distance fog, bloom post-FX, character skinning &amp; water</td></tr>
+  </tbody>
+</table>
+
+<h2>Clean-Room C++20 SIMD128 Acceleration Modules</h2>
+<p>To eliminate frame-time spikes in crowded Infected Zones without requiring closed native plug-ins, <code>ffr-core.wasm</code> compiles 15 C++20 modules with WebAssembly <code>SIMD128</code> and <code>bulk-memory</code> instructions enabled — accelerating frustum culling, skeletal dual-quaternion/matrix palette skinning, particle buffer generation, and terrain raycasts while remaining 100% auditable in source form.</p>
+<div class="cta-row">
+  <a class="btn btn--green" href="https://fusionfallreborn.com/open-source-decomp-and-modding/">Read Full Decompilation Guide</a>
+  <a class="btn" href="https://fusionfallreborn.com/docs/development/unity-parity-matrix/">Inspect Unity Parity Matrix</a>
+  <a class="btn" href="https://github.com/fusionfallreborn/fusionfall-reborn/releases/tag/decomp-december-v2">Download decomp-december-v2 Archives</a>
+</div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Official Project Domain:</strong> <a href="https://fusionfallreborn.com/">https://fusionfallreborn.com/</a> · <strong>MIT Repositories:</strong> <a href="https://github.com/fusionfallreborn/fusionfall-reborn">fusionfallreborn/fusionfall-reborn</a> &amp; <a href="https://github.com/fusionfallreborn/fusionfall-reborn-september">fusionfall-reborn-september</a> · <strong>Local Checksum Verifier:</strong> <a href="https://fusionfallreborn.com/tools/verify-download/">fusionfallreborn.com/tools/verify-download/</a> · <strong>How to Spot a Fake:</strong> <a href="https://fusionfallreborn.com/official/">fusionfallreborn.com/official/</a></p>
+    <p>Independent open-source engineering documentation. Zero accounts, zero passwords, and zero payments are collected by FusionFall Reborn. Original game IP belongs to Cartoon Network / Warner Bros. Discovery.</p>
+  </div>
+</footer>
+</body>
+</html>

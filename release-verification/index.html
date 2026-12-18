@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SHA-256 Release Verification & Zero-Credential Security — FusionFall Reborn Docs</title>
+<meta name="description" content="Verify FusionFall-Reborn-December-v1.7.1-win64.zip (SHA-256 5bb059f84da3b01c5565d5debc6a6424ad0b42521b9dd0e8405a8089bafd60c9) and inspect FusionFall Reborn's 127.0.0.1 loopback security model."/>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
+<link rel="canonical" href="https://fusionfallreborn.github.io/release-verification/"/>
+<meta property="og:site_name" content="FusionFall Reborn Engineering Docs"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="SHA-256 Release Verification & Zero-Credential Security — FusionFall Reborn Docs"/>
+<meta property="og:description" content="Verify FusionFall-Reborn-December-v1.7.1-win64.zip (SHA-256 5bb059f84da3b01c5565d5debc6a6424ad0b42521b9dd0e8405a8089bafd60c9) and inspect FusionFall Reborn's 127.0.0.1 loopback security model."/>
+<meta property="og:url" content="https://fusionfallreborn.github.io/release-verification/"/>
+<meta name="theme-color" content="#03111a"/>
+<link rel="stylesheet" href="/assets/docs.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cryptographic SHA-256 Release Verification & Zero-Credential Security Spec — FusionFall Reborn", "url": "https://fusionfallreborn.github.io/release-verification/", "datePublished": "2026-12-18", "author": {"@type": "Organization", "name": "FusionFall Reborn Project", "url": "https://fusionfallreborn.com/"}}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="/">FusionFall <span>Reborn</span> · GitHub Docs</a>
+    <nav class="navlinks" aria-label="Technical documentation">
+      <a href="/">Overview</a>
+      <a href="/wasm-decompilation/">WASM Decomp</a>
+      <a href="/modding-sdk/">5 Editors &amp; SDK</a>
+      <a href="/release-verification/">SHA-256 &amp; Security</a>
+      <a href="https://github.com/fusionfallreborn/fusionfall-reborn/wiki">GitHub Wiki</a>
+      <a class="btn btn--green" href="https://fusionfallreborn.com/download/">Official Site &amp; v1.7.1 Download ›</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">Release Integrity & Security Audit</span>
+    <h1>Cryptographic SHA-256 Release Verification & Loopback Security Model</h1>
+    <p>Every authentic <strong>FusionFall Reborn</strong> release is reproducible against a tagged Git commit on <a href="https://github.com/fusionfallreborn/fusionfall-reborn/releases">GitHub Releases</a> and requires <strong>zero user registration, zero password submission, and zero payment</strong> on <a href="https://fusionfallreborn.com/">fusionfallreborn.com</a>.</p>
+
+<h2>Published Windows v1.7.1 Checksums (<code>2026-12-12T01:17:37Z</code>)</h2>
+<pre><code>5bb059f84da3b01c5565d5debc6a6424ad0b42521b9dd0e8405a8089bafd60c9  FusionFall-Reborn-December-v1.7.1-win64.zip  (814,176,298 bytes)
+31ad458e4d8d04164652574f4cbf9cf05e3e661975110e58585bbdcd1b035f32  FusionFall Reborn.exe
+82c81879c7632d7f6fc4db300fc178fcabfb81ccc30ab2b219a5c4c75e6e74ef  resources/game/server/fusion.exe
+Tagged Git Commit: 3fd65f5e756aeefa0c13d39f407428f0c7e79cca</code></pre>
+
+<h2>Verify Locally Without Uploading Any File</h2>
+<pre><code>(Get-FileHash -Algorithm SHA256 -LiteralPath '.\FusionFall-Reborn-December-v1.7.1-win64.zip').Hash</code></pre>
+<p>Compare the 64-character hex digest directly in our client-side verifier at <a href="https://fusionfallreborn.com/tools/verify-download/"><strong>fusionfallreborn.com/tools/verify-download/</strong></a>, inspect the <a href="https://fusionfallreborn.com/releases/windows-1-7-1/">v1.7.1 Release Record</a>, or read <a href="https://fusionfallreborn.com/official/">How to Spot a Fake FusionFall Site or Download</a>.</p>
+
+<h2>Loopback &amp; Compiler Security Controls</h2>
+<ul>
+  <li><strong><code>127.0.0.1</code> Loopback Binding:</strong> Desktop asset, WebSocket gateway, login TCP, and shard TCP listeners bind strictly to <code>127.0.0.1</code> by default, with cross-origin WebSocket upgrades rejected (<code>HTTP 403</code>).</li>
+  <li><strong>Binary Hardening:</strong> Built with ASLR/DEP (<code>--dynamicbase --nxcompat --high-entropy-va</code> on Windows; <code>-fPIE -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Wl,-z,relro,-z,now</code> on Linux).</li>
+  <li><strong>Zero Web Attack Surface for User Data:</strong> Because <code>fusionfallreborn.com</code> hosts zero account databases and zero payment forms, visitors never expose emails, passwords, or billing details.</li>
+</ul>
+<div class="cta-row">
+  <a class="btn btn--green" href="https://fusionfallreborn.com/tools/verify-download/">Open Local SHA-256 Checksum Verifier</a>
+  <a class="btn" href="https://fusionfallreborn.com/official/">How to Spot a Fake Site (/official/)</a>
+  <a class="btn" href="https://github.com/fusionfallreborn/fusionfall-reborn/security/policy">GitHub Security Policy</a>
+</div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Official Project Domain:</strong> <a href="https://fusionfallreborn.com/">https://fusionfallreborn.com/</a> · <strong>MIT Repositories:</strong> <a href="https://github.com/fusionfallreborn/fusionfall-reborn">fusionfallreborn/fusionfall-reborn</a> &amp; <a href="https://github.com/fusionfallreborn/fusionfall-reborn-september">fusionfall-reborn-september</a> · <strong>Local Checksum Verifier:</strong> <a href="https://fusionfallreborn.com/tools/verify-download/">fusionfallreborn.com/tools/verify-download/</a> · <strong>How to Spot a Fake:</strong> <a href="https://fusionfallreborn.com/official/">fusionfallreborn.com/official/</a></p>
+    <p>Independent open-source engineering documentation. Zero accounts, zero passwords, and zero payments are collected by FusionFall Reborn. Original game IP belongs to Cartoon Network / Warner Bros. Discovery.</p>
+  </div>
+</footer>
+</body>
+</html>

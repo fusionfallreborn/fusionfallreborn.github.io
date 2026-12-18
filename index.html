@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>FusionFall Reborn Open-Source Engineering Docs, WASM Decomp & Release Audit</title>
+<meta name="description" content="Technical documentation for the MIT open-source FusionFall Reborn project (fusionfallreborn.com): 99.62% December WASM client decompilation, 5 modding editors, and v1.7.1 SHA-256 verification."/>
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large"/>
+<link rel="canonical" href="https://fusionfallreborn.github.io/"/>
+<meta property="og:site_name" content="FusionFall Reborn Engineering Docs"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="FusionFall Reborn Open-Source Engineering Docs, WASM Decomp & Release Audit"/>
+<meta property="og:description" content="Technical documentation for the MIT open-source FusionFall Reborn project (fusionfallreborn.com): 99.62% December WASM client decompilation, 5 modding editors, and v1.7.1 SHA-256 verification."/>
+<meta property="og:url" content="https://fusionfallreborn.github.io/"/>
+<meta name="theme-color" content="#03111a"/>
+<link rel="stylesheet" href="/assets/docs.css"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "FusionFall Reborn Open-Source Engineering Docs, WASM Decomp & Release Audit", "url": "https://fusionfallreborn.github.io/", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "FusionFall Reborn Project", "url": "https://fusionfallreborn.com/", "sameAs": ["https://fusionfallreborn.com/", "https://github.com/fusionfallreborn", "https://github.com/fusionfallreborn/fusionfall-reborn", "https://github.com/fusionfallreborn/fusionfall-reborn/wiki", "https://gist.github.com/fusionfallreborn/9247837ccca4a694fe305ebed857b26a"]}, "about": {"@type": "SoftwareSourceCode", "name": "FusionFall Reborn", "url": "https://fusionfallreborn.com/", "codeRepository": "https://github.com/fusionfallreborn/fusionfall-reborn", "license": "https://opensource.org/licenses/MIT", "version": "v1.7.1"}}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="/">FusionFall <span>Reborn</span> · GitHub Docs</a>
+    <nav class="navlinks" aria-label="Technical documentation">
+      <a href="/">Overview</a>
+      <a href="/wasm-decompilation/">WASM Decomp</a>
+      <a href="/modding-sdk/">5 Editors &amp; SDK</a>
+      <a href="/release-verification/">SHA-256 &amp; Security</a>
+      <a href="https://github.com/fusionfallreborn/fusionfall-reborn/wiki">GitHub Wiki</a>
+      <a class="btn btn--green" href="https://fusionfallreborn.com/download/">Official Site &amp; v1.7.1 Download ›</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">GitHub Pages Technical Reference · MIT Open Source</span>
+    <h1>FusionFall Reborn — Open-Source Architecture, Decompilation & Verification Docs</h1>
+    <p>Developer &amp; security reference hosted on GitHub Pages for the MIT open-source <strong>FusionFall Reborn</strong> project (<a href="https://fusionfallreborn.com/">fusionfallreborn.com</a>). Looking to download the standalone 64-bit Windows build, browse the WebGL 3D character/Nano studio, or launch browser modding tools? Visit the main portal at <a href="https://fusionfallreborn.com/"><strong>fusionfallreborn.com</strong></a>.</p>
+<div class="cta-row">
+  <a class="btn btn--green" href="https://fusionfallreborn.com/">Open FusionFallReborn.com Portal</a>
+  <a class="btn" href="https://fusionfallreborn.com/download/">Download Windows v1.7.1 (814 MB)</a>
+  <a class="btn" href="https://fusionfallreborn.com/tools/verify-download/">Verify ZIP SHA-256 Locally</a>
+  <a class="btn" href="https://fusionfallreborn.com/editors/">Launch Browser Modding Editors</a>
+  <a class="btn" href="https://github.com/fusionfallreborn/fusionfall-reborn">Inspect MIT GitHub Source</a>
+</div>
+
+<h2>Engineering Subsystems &amp; Public Verification Specifications</h2>
+<div class="grid">
+  <article class="card">
+    <h3><a href="/wasm-decompilation/">1. December WASM Decompilation (99.62%)</a></h3>
+    <p>Ghidra 12 recovery of <strong>14,567 / 14,623</strong> client functions across 1,088 logical modules, paired with our 15-unit C++20 / WebAssembly SIMD128 runtime (<code>ffr-core.wasm</code>) and 207 GLSL/WebGL2 shaders.</p>
+  </article>
+  <article class="card">
+    <h3><a href="/modding-sdk/">2. 5 Content Editors &amp; C++17 Local Server</a></h3>
+    <p>Visual editors for Maps, 3D Rigged Models, Nanos, Particle Effects, and HUD/UI screens, backed by a loopback-only (<code>127.0.0.1</code>) C++17 fork of upstream MIT <a href="https://github.com/OpenFusionProject/OpenFusion">OpenFusion</a>.</p>
+  </article>
+  <article class="card">
+    <h3><a href="/release-verification/">3. Cryptographic SHA-256 &amp; Zero-Login Audit</a></h3>
+    <p>Immutable Git commit lineage (<code>v1.0.0</code> → <code>v1.7.1</code>), offline PowerShell checksum verification, compiler exploit mitigations, and how to distinguish authentic open-source builds from closed-source domains.</p>
+  </article>
+</div>
+
+<h2>Repository &amp; Domain Lineage Table</h2>
+<table>
+  <thead>
+    <tr><th>Component</th><th>Canonical Endpoint</th><th>License / Verification</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Primary Player Portal, 3D Wiki &amp; Tools</strong></td><td><a href="https://fusionfallreborn.com/">https://fusionfallreborn.com/</a></td><td><code>0</code> login forms · <code>$0</code> checkout · Static HTTPS</td></tr>
+    <tr><td><strong>December Engine, Decomp &amp; Windows v1.7.1</strong></td><td><a href="https://github.com/fusionfallreborn/fusionfall-reborn">github.com/fusionfallreborn/fusionfall-reborn</a></td><td>MIT Project Code · Commit <code>3fd65f5e756a</code></td></tr>
+    <tr><td><strong>September Pure WebGL2 Baseline</strong></td><td><a href="https://github.com/fusionfallreborn/fusionfall-reborn-september">github.com/fusionfallreborn/fusionfall-reborn-september</a></td><td>MIT Project Code · 5 Browser Content Editors</td></tr>
+    <tr><td><strong>GitHub Engineering &amp; Safety Wiki</strong></td><td><a href="https://github.com/fusionfallreborn/fusionfall-reborn/wiki">github.com/fusionfallreborn/fusionfall-reborn/wiki</a></td><td>9 Technical &amp; Player Verification Articles</td></tr>
+    <tr><td><strong>Public SHA-256 Release Manifest</strong></td><td><a href="https://gist.github.com/fusionfallreborn/9247837ccca4a694fe305ebed857b26a">gist.github.com/fusionfallreborn</a></td><td>v1.7.1 ZIP SHA-256: <code>5bb059f84da3b01c5565…</code></td></tr>
+    <tr><td><strong>Live WebGL2 Browser Multiplayer Partner</strong></td><td><a href="https://fusionfall.org/play-fusionfall/">https://fusionfall.org/play-fusionfall/</a></td><td>Zero-install browser sandbox (<a href="https://fusionfall.org/fusionfall-safety/">Safety Specs</a>)</td></tr>
+  </tbody>
+</table>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Official Project Domain:</strong> <a href="https://fusionfallreborn.com/">https://fusionfallreborn.com/</a> · <strong>MIT Repositories:</strong> <a href="https://github.com/fusionfallreborn/fusionfall-reborn">fusionfallreborn/fusionfall-reborn</a> &amp; <a href="https://github.com/fusionfallreborn/fusionfall-reborn-september">fusionfall-reborn-september</a> · <strong>Local Checksum Verifier:</strong> <a href="https://fusionfallreborn.com/tools/verify-download/">fusionfallreborn.com/tools/verify-download/</a> · <strong>How to Spot a Fake:</strong> <a href="https://fusionfallreborn.com/official/">fusionfallreborn.com/official/</a></p>
+    <p>Independent open-source engineering documentation. Zero accounts, zero passwords, and zero payments are collected by FusionFall Reborn. Original game IP belongs to Cartoon Network / Warner Bros. Discovery.</p>
+  </div>
+</footer>
+</body>
+</html>
